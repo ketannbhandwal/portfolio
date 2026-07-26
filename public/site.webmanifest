@@ -1,0 +1,17 @@
+{
+  "name": "Ketan Bhandwal - Full Stack Developer & AI Enthusiast Portfolio",
+  "short_name": "Ketan Portfolio",
+  "description": "Portfolio of Ketan Bhandwal, Full Stack Developer, AI Enthusiast, and Founder of Valtrix Studio based in Delhi, India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060913",
+  "theme_color": "#00F0FF",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/meta/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    }
+  ]
+}

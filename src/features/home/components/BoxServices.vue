@@ -106,21 +106,18 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
   timelines.value = updatedTimelines;
 };
 
-const SERVICES_EN = [
-  { name: "Three.js & WebGL" },
-  { name: "Node.js & WebSockets" },
-  { name: "React & Vue" },
-  { name: "Kubernetes & Redis" },
-  { name: "Real-time Multiplayer" },
-] as const satisfies { name: string }[];
+const ALL_SKILLS = [
+  "JavaScript", "TypeScript", "Python", "C++", "React.js", "Next.js",
+  "React Native", "Expo", "Tailwind CSS", "GSAP", "Framer Motion", "Three.js",
+  "Node.js", "Express.js", "MongoDB", "PostgreSQL", "Redis", "Firebase",
+  "Supabase", "REST APIs", "GraphQL", "Socket.IO", "JWT", "Clerk",
+  "Git", "GitHub", "Docker", "Linux", "Vercel", "Cloudflare",
+  "OpenAI API", "Gemini API", "Ollama", "AI Agents", "RAG", "Prompt Engineering",
+  "Mapbox", "Cloudinary", "Stripe", "Razorpay", "WebRTC", "CI/CD"
+].map((name) => ({ name }));
 
-const SERVICES_DE = [
-  { name: "Three.js & WebGL" },
-  { name: "Node.js & WebSockets" },
-  { name: "React & Vue" },
-  { name: "Kubernetes & Redis" },
-  { name: "Echtzeit-Mehrspieler" },
-] as const satisfies { name: string }[];
+const SERVICES_EN = ALL_SKILLS;
+const SERVICES_DE = ALL_SKILLS;
 
 const services = computed(() => {
   return locale.value === "en" ? SERVICES_EN : SERVICES_DE;
@@ -146,7 +143,7 @@ const services = computed(() => {
                 :text="service.name"
                 :steps="1"
                 :duration="0.35"
-                @timeline:created="(tl: gsap.core.Timeline) => handleTimelineCreated(tl, 0.15 + index * 0.1)"
+                @timeline:created="(tl: gsap.core.Timeline) => handleTimelineCreated(tl, 0.05 + index * 0.02)"
               />
             </p>
           </div>
@@ -166,8 +163,8 @@ const services = computed(() => {
   left: var(--space-outer);
 
   @include mixins.landscape {
-    width: 480px;
-    max-width: calc(var(--svw) * 37);
+    width: 520px;
+    max-width: calc(var(--svw) * 40);
     padding-left: var(--line-length);
     position: relative;
     left: 0;
@@ -177,8 +174,8 @@ const services = computed(() => {
   }
 
   @include mixins.landscape-large {
-    width: 380px;
-    max-width: calc(var(--svw) * 36);
+    width: 480px;
+    max-width: calc(var(--svw) * 38);
   }
 
   &::after,
@@ -236,35 +233,51 @@ const services = computed(() => {
 
   &-list {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding-right: 4px;
+
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: var(--color-cyan-400);
+      border-radius: 4px;
+    }
 
     &-item {
-      display: flex;
-      flex-direction: column;
-      padding-left: 18px;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 6px;
       position: relative;
+      transition: all 0.2s ease-in-out;
+
+      &:hover {
+        background: rgba(0, 240, 255, 0.2);
+        border-color: var(--color-cyan-400);
+        box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+      }
 
       &::before {
-        content: "";
-        position: absolute;
-        left: 2px;
-        top: 6px;
-        width: 4px;
-        height: 4px;
-        background-color: var(--color-text-cyan-400);
-        border-radius: 50%;
+        display: none;
       }
 
       &-name {
-        font-size: var(--font-size-md);
+        font-size: var(--font-size-sm);
+        white-space: nowrap;
+        color: var(--color-white-400);
 
         @include mixins.landscape {
-          font-size: var(--font-size-sm);
+          font-size: 0.75rem;
         }
 
         @include mixins.landscape-large {
-          font-size: var(--font-size-lg);
+          font-size: 0.85rem;
         }
       }
     }

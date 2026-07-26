@@ -7,16 +7,16 @@ import AppearingText from "../../../components/AppearingText.vue";
 </script>
 
 <template>
-  <div class="hero">
+  <section class="hero" aria-label="Hero Section">
     <div class="hero-content grid">
       <div class="hero-content-inner" id="hero-content-inner">
         <div class="hero-content-copys">
-          <h1 class="hero-title">David<br />Heckhoff</h1>
+          <h1 class="hero-title">Ketan<br />Bhandwal</h1>
           <Banner class="hero-banner" :copy="t('job-title')" v-if="!preloaderVisible" animated />
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped lang="scss">
